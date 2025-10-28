@@ -1,0 +1,66 @@
+### model
+model_name_or_path: Qwen/Qwen3-VL-4B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+# 如果想冻结 vision tower 和 projector，只训练 LLM，可以取消下面的注释
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+freeze_language_model: false
+
+### dataset
+dataset: interleave_text_frames
+template: qwen3_vl
+train_on_prompt: true  # 关键参数：让所有文本（user + assistant）都计入 loss
+cutoff_len: 2457600
+# max_samples: 1000  # 如果想限制样本数量用于测试
+overwrite_cache: true  # 开启以清理旧缓存，避免使用旧的预处理数据
+preprocessing_num_workers: 4
+dataloader_num_workers: 4
+
+image_max_pixels: 99999999999
+image_min_pixels: 1
+
+### output
+output_dir: saves/qwen3_vl_4b/full/interleave
+logging_steps: 1
+save_steps: 500  # 每 500 步保存一次
+# save_steps: 0  # 如果不想保存中间 checkpoint，设为 0
+save_strategy: steps  # 可选: steps, epoch, no
+plot_loss: true
+# overwrite_output_dir: true
+save_only_model: false
+report_to: tensorboard  # 使用 tensorboard 记录
+print_param_status: true
+remove_unused_columns: false
+
+buffer_size: 256
+preprocessing_batch_size: 128
+streaming: true
+accelerator_config:
+  dispatch_batches: false
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-5
+# num_train_epochs: 3.0
+max_steps: 10000
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+bf16: true
+gradient_checkpointing: true
+ddp_timeout: 180000000
+
+### eval
+# val_size: 0.1
+# per_device_eval_batch_size: 1
+# eval_strategy: steps
+# eval_steps: 500
+
+# resume_from_checkpoint: saves/qwen3_vl_4b/full/interleave/checkpoint-500  # 从 checkpoint 恢复训练
+deepspeed: examples/deepspeed/ds_z3_config.json
+

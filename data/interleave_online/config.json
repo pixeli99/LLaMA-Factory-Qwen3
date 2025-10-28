@@ -1,0 +1,31 @@
+{
+  "dataset_id": "/data/pengxiang/hf_data/fineweb-edu-100b-shuffle",
+  "subset": null,
+  "split": "train",
+  "text_field": "text",
+  "response_field": null,
+  "assistant_mode": "duplicate_user",
+  "image_token": "<image>",
+  "max_samples": 0,
+  "segment_pattern": "([,，。．\\.!?！？])",
+  "min_frames": 1,
+  "max_frames": 3,
+  "frame_span": 3,
+  "frame_min_chars": 32,
+  "frame_max_chars": 400,
+  "truncate_long_segments": true,
+  "allow_existing_token": false,
+  "seed": 42,
+  "streaming": true,
+  "render": {
+    "width": 1024,
+    "padding": 24,
+    "fontsize": 40,
+    "line_height": 1.35,
+    "bg": "#FFFFFF",
+    "fg": "#111111",
+    "align": "left",
+    "trim_margin": 8,
+    "font": null
+  }
+}
